@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>DimpleAi | Advanced Intelligence</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile_enhancements.css">
+    <!-- Markdown & Math -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo-container">
+                    <img src="logo.png" alt="DimpleAi Logo">
+                </div>
+            </div>
+
+            <button class="new-chat-btn" id="new-chat-btn">
+                <i class="fa-solid fa-pen-to-square"></i> New chat
+            </button>
+
+            <!-- Search Area -->
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="sidebar-search" placeholder="Search chats...">
+            </div>
+
+            <div class="sidebar-label">📂 Chat History</div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <!-- History Items -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-mini" id="settings-btn">
+                    <div class="mini-avatar" id="badge-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span class="user-name" id="display-name">Dimple</span>
+                    <span class="pro-badge">PRO</span>
+                </div>
+                <button class="icon-btn-ghost">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="model-selector" id="model-toggle-trigger">
+                    <span class="model-name">DimpleAi</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+                <!-- Hidden Model Dropdown (Functional Toggles) -->
+                <div class="model-toggle hidden" id="model-dropdown">
+                    <div class="model-btn active" data-model="groq">Groq Fast</div>
+                    <div class="model-btn" data-model="gemini">Gemini Pro</div>
+                    <div class="model-btn" data-model="deepseek">DeepSeek</div>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chat-container">
+                <!-- Welcome Screen -->
+                <div class="welcome-section" id="welcome-container">
+                    <img src="logo.png" alt="DimpleAi Logo" class="welcome-logo-img">
+                    <h1 class="welcome-text">
+                        Welcome back, <span id="welcome-name">Dimple</span>
+                        <span class="pro-badge">PRO</span>
+                    </h1>
+                </div>
+
+                <!-- Active Chat Area -->
+                <div class="chat-history" id="chat-history">
+                    <!-- Messages Injected Here -->
+                </div>
+            </div>
+
+            <!-- Floating Input Capsule -->
+            <footer class="input-wrapper">
+                <div class="input-capsule">
+                    <button class="input-btn" title="Add File">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+
+                    <textarea id="user-input" placeholder="Say something about this..." rows="1"></textarea>
+
+                    <button class="input-btn" id="voice-btn" title="Voice Input">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+
+                    <button class="send-btn-circle" id="send-btn" disabled>
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="profile-modal" class="overlay hidden">
+        <div class="overlay-content">
+            <h2 style="margin-bottom: 20px;">Profile Settings</h2>
+            <div class="input-group" style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px;">Name</label>
+                <input type="text" id="name-input"
+                    style="width: 100%; padding: 8px; background: #333; border: 1px solid #444; color: #fff;">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button id="cancel-profile" class="btn-secondary" style="padding: 8px 16px;">Cancel</button>
+                <button id="save-profile" class="btn-primary"
+                    style="padding: 8px 16px; background: #fff; color: #000; border: none;">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
